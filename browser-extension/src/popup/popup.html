@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>semantiz</title>
+    <style>
+      body {
+        width: 280px;
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #030712;
+        color: #f3f4f6;
+        margin: 0;
+        padding: 16px;
+      }
+      h1 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0ea5e9;
+        margin: 0 0 12px;
+        font-family: 'JetBrains Mono', monospace;
+        letter-spacing: -0.02em;
+      }
+      .row {
+        font-size: 13px;
+        color: #9ca3af;
+        margin-bottom: 6px;
+      }
+      .row span { font-size: 13px; }
+      footer {
+        margin-top: 14px;
+        font-size: 11px;
+        color: #374151;
+        border-top: 1px solid #1f2937;
+        padding-top: 10px;
+      }
+      footer a { color: #0ea5e9; text-decoration: none; }
+      .text-green-400 { color: #4ade80; }
+      .text-red-400   { color: #f87171; }
+    </style>
+  </head>
+  <body>
+    <h1>semantiz</h1>
+    <div class="row">Status: <span id="status">checking…</span></div>
+    <div class="row" id="count"></div>
+    <div class="row" id="session"></div>
+    <footer>
+      <a href="https://github.com/0xmrxp/semantiz-core" target="_blank" rel="noopener noreferrer">
+        github.com/0xmrxp/semantiz-core
+      </a>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

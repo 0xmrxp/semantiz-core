@@ -1,0 +1,13 @@
+{
+  "name": "semantiz-extension",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "bun run build --watch",
+    "build": "bun build src/service-worker/index.ts --outdir dist/sw --target browser && bun build src/popup/popup.ts --outdir dist/popup --target browser"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.4.5"
+  }
+}

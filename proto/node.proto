@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package semantiz.node.v1;
+
+option go_package = "github.com/0xmrxp/semantiz-core/proto/node/v1;nodev1";
+
+// AnnounceDocument is broadcast over the p2p gossip layer when a node
+// indexes a new document so peers can update their routing tables.
+message AnnounceDocument {
+    string         cid       = 1;
+    string         url       = 2;
+    string         title     = 3;
+    repeated float embedding = 4;
+    double         timestamp = 5;
+    string         node_id   = 6;
+}
+
+// NodeHeartbeat is sent periodically so peers know the node is alive
+// and can update reputation and uptime statistics.
+message NodeHeartbeat {
+    string node_id          = 1;
+    uint64 document_count   = 2;
+    double reputation_score = 3;
+    double uptime_ratio     = 4;
+    double timestamp        = 5;
+}
+
+// PeerExchangeRequest asks a remote node for a list of peers whose
+// semantic centroids are close to the requester's centroid.
+message PeerExchangeRequest {
+    string         requesting_node_id = 1;
+    repeated float node_embedding     = 2;   // requester's semantic centroid
+    uint32         max_peers          = 3;
+}
+
+// PeerExchangeResponse returns a ranked list of semantically close peers.
+message PeerExchangeResponse {
+    repeated PeerInfo peers = 1;
+}
+
+// PeerInfo describes a single peer and its semantic specialisation.
+message PeerInfo {
+    string         node_id   = 1;
+    string         multiaddr = 2;
+    repeated float centroid  = 3;   // mean embedding of the node's indexed docs
+    double         similarity = 4;  // cosine similarity to the requester's centroid
+}

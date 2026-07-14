@@ -1,0 +1,40 @@
+[project]
+name = "semantiz-core"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "httpx>=0.27.0",
+    "aiofiles>=23.2.1",
+    "sentence-transformers>=2.7.0",
+    "faiss-cpu>=1.8.0",
+    "numpy>=1.26.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.1.0",
+    "aiohttp>=3.9.0",
+    "ipfshttpclient>=0.8.0a2",
+    "web3>=6.15.0",
+    "eth-account>=0.11.0",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.20.0",
+    "redis>=5.0.0",
+    "structlog>=24.1.0",
+    "tenacity>=8.2.3",
+    "anyio>=4.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.1.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-httpx>=0.30.0",
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

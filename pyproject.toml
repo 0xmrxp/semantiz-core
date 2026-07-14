@@ -1,0 +1,10 @@
+[tool.uv.workspace]
+members = ["core"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["core/tests"]
+asyncio_mode = "auto"

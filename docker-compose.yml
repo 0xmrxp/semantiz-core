@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./core
+      dockerfile: ../Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - SEMANTIZ_IPFS_API_URL=http://ipfs:5001
+      - SEMANTIZ_REDIS_URL=redis://redis:6379/0
+      - SEMANTIZ_HOST=0.0.0.0
+      - SEMANTIZ_PORT=8000
+    volumes:
+      - ./core:/app
+      - faiss_data:/app/faiss_index
+    depends_on:
+      - ipfs
+      - redis
+    restart: unless-stopped
+
+  ipfs:
+    image: ipfs/kubo:latest
+    ports:
+      - "4001:4001"   # swarm (p2p)
+      - "5001:5001"   # API
+      - "8080:8080"   # gateway
+    volumes:
+      - ipfs_data:/data/ipfs
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  faiss_data:
+  ipfs_data:
+  redis_data:
